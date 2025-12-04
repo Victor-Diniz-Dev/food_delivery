@@ -1,0 +1,99 @@
+<div class="detail-page" *ngIf="!loading && dish">
+
+  <!-- Fundo gradiente -->
+  <div class="header-bg"></div>
+
+  <!-- Botão voltar -->
+  <button class="back-btn" type="button" (click)="goBack()">
+    <span class="material-icons">arrow_back</span>
+  </button>
+
+  <!-- Favorito -->
+  <button class="fav-btn" type="button" (click)="toggleFavorite()">
+    <span
+      class="material-icons"
+      [ngClass]="{ active: isFavorite() }"
+    >
+      {{ isFavorite() ? 'favorite' : 'favorite_border' }}
+    </span>
+  </button>
+
+  <!-- Foto redonda -->
+  <div class="hero-photo">
+    <img [src]="dish.imageUrl" [alt]="dish.name" />
+  </div>
+
+  <!-- Card principal -->
+  <div class="detail-card">
+    <h1 class="dish-title">{{ dish.name }}</h1>
+
+    <div class="chips-row">
+      <div class="chip">
+        <span class="material-icons">schedule</span>
+        <span>30 minutos</span>
+      </div>
+      <div class="chip">
+        <span class="material-icons">star</span>
+        <span>4.3</span>
+      </div>
+    </div>
+
+    <div class="price-main">
+      R$ {{ dish.price | number : '1.2-2' }}
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Descrição</h2>
+      <p class="section-text">
+        {{ dish.description }}
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Ingredientes</h2>
+      <ul class="ingredients-list">
+        <li>150g de proteína</li>
+        <li>Legumes selecionados</li>
+        <li>Molho especial da casa</li>
+        <li>Especiarias frescas</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Painel inferior -->
+  <div class="bottom-panel">
+    <div class="qty-total-row">
+      <div class="qty-block">
+        <span class="label">Quantidade</span>
+        <div class="qty-control">
+          <button type="button" (click)="decrease()">−</button>
+          <span>{{ quantity }}</span>
+          <button type="button" (click)="increase()">+</button>
+        </div>
+      </div>
+
+      <div class="total-block">
+        <span class="label">Total</span>
+        <span class="total-value">
+          R$ {{ total | number : '1.2-2' }}
+        </span>
+      </div>
+    </div>
+
+    <button class="primary-btn" type="button" (click)="addToCart()">
+      <span class="material-icons">add</span>
+      <span>Adicionar ao carrinho</span>
+    </button>
+  </div>
+
+  <!-- Modal de feedback -->
+  <app-feedback
+    [visible]="showFeedback"
+    title="Adicionado ao carrinho"
+    message="O item foi adicionado ao seu carrinho. Você pode finalizar o pedido na aba Carrinho."
+    (closed)="onFeedbackClosed()"
+  ></app-feedback>
+
+<div *ngIf="loading" class="loading-detail">
+  Carregando...
+</div>

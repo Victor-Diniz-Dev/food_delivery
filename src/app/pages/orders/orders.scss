@@ -1,0 +1,171 @@
+$purple: #7b3eff;
+$pink: #ff4b7d;
+
+.orders-page {
+  min-height: 100vh;
+  background: #d8d8d8;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.orders-shell {
+  width: 414px;
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+
+.orders-header {
+  padding: 22px 22px 18px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  background: linear-gradient(135deg, #ffc37a, #ff6ccd);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.orders-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* CONTEÚDO */
+
+.orders-content {
+  padding: 18px 18px 90px;
+}
+
+.orders-block {
+  margin-bottom: 20px;
+}
+
+.block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.block-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(123, 62, 255, 0.12);
+  color: $purple;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 14px 10px;
+  font-size: 13px;
+  color: #888;
+}
+
+/* CARD */
+
+.order-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.items {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.total {
+  margin: 0;
+  font-size: 14px;
+}
+
+.total strong {
+  font-weight: 700;
+}
+
+.meta {
+  font-size: 11px;
+  color: #888;
+}
+
+/* status */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #ff9900;
+}
+
+.status-done {
+  background: #e6ffed;
+  color: #2e9b4f;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* botão refazer */
+
+.reorder-btn {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: $purple;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(123, 62, 255, 0.4);
+}
+
+/* desktop */
+
+@media (min-width: 900px) {
+  .orders-shell {
+    margin: 24px 0;
+    border-radius: 32px;
+    overflow: hidden;
+  }
+}

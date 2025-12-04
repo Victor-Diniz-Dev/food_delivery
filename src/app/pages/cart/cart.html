@@ -1,0 +1,92 @@
+<div class="cart-page">
+
+  <!-- HEADER -->
+  <header class="cart-header">
+    <button class="back-btn" type="button" (click)="goBack()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+    <h1>Seu carrinho</h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <main class="cart-content">
+    <!-- Lista de itens -->
+    <ng-container *ngIf="items.length; else emptyTpl">
+      <div class="cart-item-card" *ngFor="let item of items">
+        <div class="item-left">
+          <div class="thumb">
+            <img [src]="item.dish.imageUrl" [alt]="item.dish.name" />
+          </div>
+          <div class="item-info">
+            <div class="item-name">{{ item.dish.name }}</div>
+            <div class="item-price">
+              R$
+              {{ item.dish.price | number : '1.2-2' }}
+              <span class="unit">unidade</span>
+            </div>
+
+            <div class="qty-control">
+              <button type="button" (click)="decrease(item)">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" (click)="increase(item)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="remove-btn" type="button" (click)="remove(item)">
+          <span class="material-icons">delete</span>
+        </button>
+      </div>
+
+      <!-- Resumo -->
+      <div class="summary-card">
+        <div class="row">
+          <span>Itens no carrinho</span>
+          <span>{{ itemCount }}</span>
+        </div>
+        <div class="row">
+          <span>Taxa de entrega</span>
+          <span>R$ {{ deliveryFee | number : '1.2-2' }}</span>
+        </div>
+        <div class="divider"></div>
+        <div class="row total-row">
+          <span>Total</span>
+          <span class="total-value">
+            R$ {{ total | number : '1.2-2' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Botão de finalizar -->
+      <button
+        class="finish-btn"
+        type="button"
+        (click)="finishOrder()"
+        [disabled]="loading"
+      >
+        <ng-container *ngIf="!loading">
+          Finalizar pedido
+        </ng-container>
+
+        <ng-container *ngIf="loading">
+          <div class="spinner"></div>
+          Enviando...
+        </ng-container>
+      </button>
+
+    </ng-container>
+
+    <!-- Carrinho vazio -->
+    <ng-template #emptyTpl>
+      <div class="empty-state">
+        <p>Seu carrinho está vazio.</p>
+      </div>
+    </ng-template>
+  </main>
+
+  <!-- Feedback do pedido enviado -->
+  <app-feedback
+    [visible]="showFeedback"
+    (closed)="onFeedbackClosed()"
+  ></app-feedback>
+</div>

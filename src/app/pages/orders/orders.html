@@ -1,0 +1,80 @@
+<div class="orders-page">
+  <div class="orders-shell">
+    <!-- HEADER -->
+    <header class="orders-header">
+      <h1>Meus pedidos</h1>
+    </header>
+
+    <main class="orders-content">
+      
+      <!-- PENDENTES -->
+      <section class="orders-block">
+        <div class="block-header">
+          <h2>Pedidos pendentes</h2>
+          <span class="badge" *ngIf="pending.length">
+            {{ pending.length }} em andamento
+          </span>
+        </div>
+
+        <div *ngIf="pending.length === 0" class="empty-state">
+          Nenhum pedido pendente.
+        </div>
+
+        <article class="order-card pending" *ngFor="let order of pending">
+          <div class="order-row">
+            <div class="left">
+              <p class="items">{{ order.items.length }} itens</p>
+              <p class="total">
+                Total:
+                <strong>R$ {{ getTotal(order) | number:'1.2-2' }}</strong>
+              </p>
+              <small class="meta">
+                Criado em {{ order.createdAt | date:'dd/MM/yy HH:mm' }}
+              </small>
+            </div>
+
+            <span class="status-pill status-pending">Pendente</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ANTIGOS -->
+      <section class="orders-block">
+        <div class="block-header">
+          <h2>Pedidos antigos</h2>
+        </div>
+
+        <div *ngIf="completed.length === 0" class="empty-state">
+          Nenhum pedido antigo.
+        </div>
+
+        <article class="order-card done" *ngFor="let order of completed">
+          <div class="order-row">
+            <div class="left">
+              <p class="items">{{ order.items.length }} itens</p>
+              <p class="total">
+                Total:
+                <strong>R$ {{ getTotal(order) | number:'1.2-2' }}</strong>
+              </p>
+              <small class="meta">
+                {{ order.createdAt | date:'dd/MM/yy HH:mm' }}
+              </small>
+            </div>
+
+            <div class="right">
+              <span class="status-pill status-done">Entregue</span>
+
+              <button
+                type="button"
+                class="reorder-btn"
+                (click)="reorder(order)"
+              >
+                Refazer pedido
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>

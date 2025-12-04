@@ -1,0 +1,94 @@
+<div class="home-wrapper">
+  <div class="phone-shell">
+    <!-- HEADER / SEARCH -->
+    <header class="home-header">
+      <div class="header-gradient">
+        <div class="search-row">
+          <div class="search-input">
+            <span class="material-icons search-icon">search</span>
+            <input type="text" placeholder="Procurar" [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange()" />
+          </div>
+
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=200&h=200&fit=crop&auto=format"
+              alt="Avatar do usuário" />
+          </div>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <nav class="category-tabs">
+          <button *ngFor="let c of categories" class="tab" [class.active]="c.key === activeCategory"
+            (click)="setCategory(c.key)">
+            <span>{{ c.label }}</span>
+            <span class="underline"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- LISTA DE PRATOS -->
+    <main class="home-main">
+      <div *ngIf="loading" class="state-message">
+        Carregando pratos...
+      </div>
+
+      <div *ngIf="!loading && filteredDishes.length === 0" class="state-message">
+        Nenhum prato encontrado.
+      </div>
+
+      <div *ngIf="!loading && filteredDishes.length > 0" class="dish-grid" [@fadeList]>
+        <article class="dish-card" *ngFor="let dish of filteredDishes" (click)="openDish(dish)">
+          <div class="dish-image-wrapper">
+            <img [src]="dish.imageUrl" [alt]="dish.name" />
+
+            <button class="favorite-btn" (click)="toggleFavorite(dish, $event)">
+              <span class="material-icons heart-icon" [class.filled]="isFavorite(dish)">
+                favorite
+              </span>
+            </button>
+
+            <div class="rating-pill">
+              <span class="material-icons star-icon">star</span>
+              <span class="rating-text">{{
+                dish.rating | number : '1.1-1'
+                }}</span>
+            </div>
+          </div>
+
+          <div class="dish-body">
+            <div class="price-row">
+              <span class="price">
+                R$
+                {{ dish.price | number : '1.2-2' }}
+              </span>
+
+              <span *ngIf="dish.oldPrice" class="old-price">
+                R$
+                {{ dish.oldPrice | number : '1.2-2' }}
+              </span>
+
+              <span *ngIf="dish.discount" class="discount-pill">
+                {{ dish.discount }}%
+              </span>
+            </div>
+
+            <h3 class="dish-name">
+              {{ dish.name }}
+            </h3>
+
+            <p class="dish-desc">
+              {{ dish.description }}
+            </p>
+
+            <div class="dish-footer">
+              <span class="material-icons time-icon">schedule</span>
+              <span class="time-text">
+                {{ dish.time }} minutos
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="favorites-wrapper">
+  <div class="phone-shell">
+    <header class="favorites-header">
+      <h1>Favoritos</h1>
+    </header>
+
+    <main class="favorites-main">
+      <div *ngIf="loading" class="state-message">
+        Carregando favoritos...
+      </div>
+
+      <div *ngIf="!loading && favorites.length === 0" class="state-message">
+        Você ainda não possui pratos favoritos.
+      </div>
+
+      <div *ngIf="!loading && favorites.length > 0" class="favorites-list">
+        <article
+          class="fav-card"
+          *ngFor="let dish of favorites"
+          (click)="openDish(dish)"
+        >
+          <div class="fav-image">
+            <img [src]="dish.imageUrl" [alt]="dish.name" />
+          </div>
+
+          <div class="fav-body">
+            <h3>{{ dish.name }}</h3>
+            <p>{{ dish.description }}</p>
+
+            <div class="fav-footer">
+              <span class="price">
+                R$
+                {{ dish.price | number : '1.2-2' }}
+              </span>
+
+              <button
+                class="fav-heart"
+                (click)="toggleFavorite(dish, $event)"
+              >
+                <span class="material-icons">favorite</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</div>

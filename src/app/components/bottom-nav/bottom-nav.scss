@@ -1,0 +1,117 @@
+$purple: #7b3eff;
+$pink: #ff4b7d;
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  padding: 14px 24px 20px;
+  background: $purple;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 30;
+}
+
+/* ITEM PADRÃO */
+.nav-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+}
+
+/* ÍCONES PADRÃO (home, pedidos, favoritos) */
+.nav-item .icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Coração só contorno branco */
+.nav-item .icon.favorite-icon {
+  font-weight: 200;
+  color: #ffffff;
+}
+
+/* Estado ativo (home / pedidos / favoritos) */
+.nav-item.active .icon {
+  background: #ffffff;
+  color: $purple;
+}
+
+/* FAVORITOS ATIVO → coração roxo */
+.nav-item.active .icon.favorite-icon {
+  background: #ffffff;
+  color: $purple;
+}
+
+/* PILL DO CARRINHO */
+.nav-item-cart .cart-pill {
+  width: 76px;
+  height: 52px;
+  border-radius: 18px;
+  background: $pink;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+/* Ícone do carrinho dentro do pill */
+.nav-item-cart .cart-pill .material-icons {
+  font-size: 24px;
+  color: #ffffff;
+}
+
+/* Número de itens */
+.nav-item-cart .cart-count {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Quando rota /cart está ativa, mantemos igual */
+.nav-item-cart.active .cart-pill {
+  background: $pink;
+}
+
+/* Garante que não tem nenhuma barrinha esquisita */
+a,
+.nav-item,
+.nav-item .icon {
+  border-bottom: none !important;
+}
+
+/* Ícone quando carrinho está vazio */
+.empty-cart-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border-radius: 18px;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Mantém o roxo quando estiver ativo */
+.nav-item-cart.active .empty-cart-icon {
+  background: #ffffff;
+  color: $purple;
+}

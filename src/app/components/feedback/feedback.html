@@ -1,0 +1,17 @@
+<div class="overlay" *ngIf="visible">
+  <div class="card">
+    <div class="icon-area">
+      <span class="material-icons">check</span>
+    </div>
+
+    <h2>{{ title }}</h2>
+
+    <p class="message">
+      {{ message }}
+    </p>
+
+    <button class="close-btn" (click)="close()">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+</div>
